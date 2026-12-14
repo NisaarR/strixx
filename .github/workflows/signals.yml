@@ -1,0 +1,21 @@
+name: signals
+on:
+  schedule:
+    - cron: "1,16,31,46 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: signals
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: state.txt
+          key: state-${{ github.run_id }}
+          restore-keys: state-
+      - run: python bot.py
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
